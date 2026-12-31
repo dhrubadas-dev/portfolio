@@ -2,6 +2,7 @@ import { buttonVariants } from "@/components/shadcnui/button";
 import { Separator } from "@/components/shadcnui/separator";
 import { profile } from "@/data/portfolio";
 import { getInitials } from "@/lib/initials";
+import { cn } from "@/lib/utils";
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
@@ -18,7 +19,7 @@ const AboutSection = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="py-20 sm:py-28">
+      className="pt-12 pb-20 sm:pt-16 sm:pb-28">
       <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
@@ -64,11 +65,10 @@ const AboutSection = () => {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonVariants({
-                  variant: "ghost",
-                  size: "lg",
-                  className: "h-10 px-4",
-                })}>
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-10 rounded-full border-primary/35 px-4 text-primary shadow-xs hover:border-primary/60 hover:bg-accent hover:text-accent-foreground dark:border-primary/35 dark:bg-input/30 dark:hover:border-primary/60 dark:hover:bg-accent dark:hover:text-accent-foreground",
+                )}>
                 Download CV
                 <DownloadIcon className="size-4" />
               </a>

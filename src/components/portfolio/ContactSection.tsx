@@ -64,7 +64,7 @@ const ContactLink = ({
 
 const ContactSection = () => {
   const whatsappUrl = `https://wa.me/${profile.whatsapp.number}`;
-  const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(profile.location)}&z=12&output=embed`;
+  const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(profile.mapLocation)}&z=15&output=embed`;
 
   return (
     <section

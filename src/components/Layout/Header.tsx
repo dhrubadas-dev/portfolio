@@ -5,6 +5,7 @@ import { profile } from "@/data/portfolio";
 import { getInitials } from "@/lib/initials";
 import { cn } from "@/lib/utils";
 import { MenuIcon, XIcon } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import ThemeToggleButton from "./ThemeToggleButton";
 
@@ -68,11 +69,22 @@ const Header = () => {
           href="#about"
           onClick={() => setMenuOpen(false)}
           className="inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight sm:text-lg">
-          <span
-            aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground">
-            {getInitials(profile.name)}
-          </span>
+          {profile.photoUrl ?
+            <span className="relative flex size-8 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30">
+              <Image
+                src={profile.photoUrl}
+                alt=""
+                width={64}
+                height={64}
+                className="size-full scale-150 object-cover object-[50%_38%]"
+              />
+            </span>
+          : <span
+              aria-hidden="true"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-xs font-bold text-primary-foreground">
+              {getInitials(profile.name)}
+            </span>
+          }
           {profile.name}
         </a>
 

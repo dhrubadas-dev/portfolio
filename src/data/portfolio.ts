@@ -29,6 +29,7 @@ export type Profile = {
     display: string;
   };
   location: string;
+  mapLocation: string;
   photoUrl: string | null;
   resumeUrl: string | null;
   socials: SocialLink[];
@@ -38,15 +39,16 @@ export type Profile = {
 export const profile: Profile = {
   name: "Dhruba Das",
   role: "Full-Stack Developer",
-  bio: "I build fast, accessible web applications from the database up. Replace this text with a short introduction about yourself, what you work on, and what you enjoy building.",
-  email: "hello@example.com",
+  bio: "Hi, I'm Dhruba Das. I build fast, user-friendly full-stack web applications with responsive designs using React, Node.js, and databases like PostgreSQL and SQLite. I am currently learning Full-Stack Web Development at Central Institute of Technology, and I spend most of my time solving real-world problems by building practical projects from scratch. From designing clean, mobile-friendly interfaces to setting up reliable backends and user authentication, I enjoy handling the whole process. Check out some of my work below, or feel free to message me if you want to build something together.",
+  email: "dhrubadas.dev@gmail.com",
   whatsapp: {
-    number: "919000000000",
-    display: "+91 90000 00000",
+    number: "916297781575",
+    display: "+91 62977 81575",
   },
   location: "Basirhat, West Bengal, India",
-  photoUrl: null, // e.g. "/profile.jpg" after adding the file to public/
-  resumeUrl: null, // e.g. "/resume.pdf" after adding the file to public/
+  mapLocation: "22.6760833, 88.7930833", // 22°40'33.9"N 88°47'35.1"E
+  photoUrl: "/unnamed.jpg", // files in public/ are served from the root URL
+  resumeUrl: "/resume.pdf",
   socials: [
     {
       platform: "github",
@@ -56,17 +58,17 @@ export const profile: Profile = {
     {
       platform: "linkedin",
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/your-username",
+      href: "https://www.linkedin.com/in/dhrubadas-dev",
     },
     {
       platform: "facebook",
       label: "Facebook",
-      href: "https://www.facebook.com/your-username",
+      href: "https://www.facebook.com/dhrubadas.dev",
     },
     {
       platform: "instagram",
       label: "Instagram",
-      href: "https://www.instagram.com/your-username",
+      href: "https://www.instagram.com/developer_dhruba",
     },
   ],
 };
@@ -75,15 +77,15 @@ export const profile: Profile = {
 export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
-    skills: ["TypeScript", "JavaScript", "Python", "SQL"],
+    skills: ["TypeScript", "HTML", "CSS", "JavaScript", "PostgreSQL", "SQLite"],
   },
   {
     title: "Frameworks & Libraries",
-    skills: ["React", "Next.js", "Tailwind CSS", "Node.js"],
+    skills: ["React", "Next.js", "Node.js", "Tailwind CSS", "Bootstrap"],
   },
   {
     title: "Tools & Platforms",
-    skills: ["Git", "GitHub", "Prisma", "Docker"],
+    skills: ["Git", "GitHub", "Prisma", "Figma"],
   },
 ];
 
