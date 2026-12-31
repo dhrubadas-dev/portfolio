@@ -1,6 +1,6 @@
 import Header from "@/components/Layout/Header";
 import ThemeProvider from "@/components/Providers/ThemeProvider";
-import { Toaster } from "@/components/shadcnui/toast";
+import { profile } from "@/data/portfolio";
 import { geistMono, notoSansHeading, nunitoSans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -8,10 +8,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Next.js Starter Fullstack",
-    template: "%s | Next.js Starter Fullstack",
+    default: `${profile.name} | ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
-  description: "Production-ready fullstack Next.js starter template",
+  description: profile.bio,
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => {
@@ -29,7 +29,12 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
         <ThemeProvider>
           <Header />
           {children}
-          <Toaster />
+          <footer className="border-t">
+            <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 py-6 text-sm text-muted-foreground sm:flex-row">
+              <p>© 2026 {profile.name}. All rights reserved.</p>
+              <p>Built with Next.js and Tailwind CSS.</p>
+            </div>
+          </footer>
         </ThemeProvider>
       </body>
     </html>
