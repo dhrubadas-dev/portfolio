@@ -29,7 +29,7 @@ const MapEmbed = ({ src, title, location, mapsUrl }: MapEmbedProps) => {
   }
 
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-5 text-center sm:gap-4 sm:p-6">
       <span className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
         <MapIcon
           className="size-5"
@@ -40,15 +40,15 @@ const MapEmbed = ({ src, title, location, mapsUrl }: MapEmbedProps) => {
         <p className="font-heading text-base font-semibold tracking-tight">
           {location}
         </p>
-        <p className="mt-1 max-w-xs text-sm/6 text-pretty text-muted-foreground">
+        <p className="mx-auto mt-1 max-w-xs text-sm/6 text-pretty text-muted-foreground">
           The interactive map loads from Google only when you ask for it.
         </p>
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex w-full max-w-xs flex-col gap-2 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
         <Button
           type="button"
           onClick={() => setLoaded(true)}
-          className="h-9 rounded-full px-4">
+          className="h-9 w-full rounded-full px-4 sm:w-auto">
           Load map
         </Button>
         <a
@@ -57,7 +57,7 @@ const MapEmbed = ({ src, title, location, mapsUrl }: MapEmbedProps) => {
           rel="noopener noreferrer"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-9 rounded-full px-4",
+            "h-9 w-full justify-center rounded-full px-4 sm:w-auto",
           )}>
           Open in Google Maps
           <span className="sr-only"> (opens in new tab)</span>
