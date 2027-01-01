@@ -1,7 +1,7 @@
 import { buttonVariants } from "@/components/shadcnui/button";
-import { Separator } from "@/components/shadcnui/separator";
+import HeroProfileCard from "@/components/portfolio/HeroProfileCard";
+import TypewriterText from "@/components/portfolio/TypewriterText";
 import { profile } from "@/data/portfolio";
-import { getInitials } from "@/lib/initials";
 import { cn } from "@/lib/utils";
 import {
   ArrowDownIcon,
@@ -9,46 +9,59 @@ import {
   BriefcaseIcon,
   DownloadIcon,
   GraduationCapIcon,
-  MailIcon,
   MapPinIcon,
   SparklesIcon,
 } from "lucide-react";
-import Image from "next/image";
+
+const typewriterPhrases = [
+  "Full-Stack Development",
+  "React & Next.js",
+  "Node.js & PostgreSQL",
+];
+
+const secondaryButtonStyles =
+  "h-11 rounded-full border-border/80 bg-card/60 px-5 text-foreground shadow-sm backdrop-blur-md hover:border-primary/40 hover:bg-accent hover:text-accent-foreground dark:border-border/80 dark:bg-card/60 dark:hover:border-primary/40 dark:hover:bg-accent dark:hover:text-accent-foreground";
+
+const badgeStyles =
+  "inline-flex max-w-full items-center gap-2 rounded-full border border-border/80 bg-card/60 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-xl";
 
 const AboutSection = () => {
-  const initials = getInitials(profile.name);
-
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="pt-12 pb-20 sm:pt-16 sm:pb-28">
-      <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 lg:grid-cols-[1.35fr_1fr]">
-        <div>
-          <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
-            01 / Introduction
-          </p>
-          <p className="mt-6 text-sm font-medium text-muted-foreground">
-            Hello, I am
-          </p>
+      className="relative pt-24 pb-20 sm:pt-28 sm:pb-28">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-x-10 lg:gap-y-0 xl:gap-x-14">
+        <div className="hero-enter relative z-10 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-start">
+          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-primary/25 bg-card/60 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-[0_0_30px_-12px_var(--glow-strong)] backdrop-blur-xl">
+            <span className="relative flex size-2 shrink-0">
+              <span
+                aria-hidden="true"
+                className="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-safe:animate-ping"
+              />
+              <span
+                aria-hidden="true"
+                className="relative inline-flex size-2 rounded-full bg-primary shadow-[0_0_10px_var(--glow-strong)]"
+              />
+            </span>
+            {profile.role}
+          </div>
+
           <h1
             id="about-heading"
-            className="mt-2 font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {profile.name}
+            className="mt-6 font-heading text-4xl font-bold tracking-tight text-balance text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05] xl:text-6xl">
+            Hi, I&apos;m{" "}
+            <span className="text-glow-primary">{profile.name}</span>
           </h1>
-          <p className="mt-4 font-heading text-xl font-medium text-primary sm:text-2xl">
-            {profile.role}
-          </p>
 
-          <p className="mt-5 inline-flex max-w-full items-start gap-2 rounded-full border border-primary/25 bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground">
-            <span
-              aria-hidden="true"
-              className="mt-1 size-2 shrink-0 rounded-full bg-primary motion-safe:animate-pulse"
+          <p className="mt-4 font-heading text-lg font-medium text-muted-foreground sm:text-xl">
+            <TypewriterText
+              prefix="I specialize in"
+              phrases={typewriterPhrases}
             />
-            <span>{profile.availability}</span>
           </p>
 
-          <div className="mt-6 max-w-xl space-y-4 text-base/7 text-muted-foreground">
+          <div className="mt-6 max-w-xl space-y-3 text-sm/6 text-muted-foreground sm:text-base/7">
             {profile.bio.map((paragraph) => (
               <p
                 key={paragraph}
@@ -57,13 +70,48 @@ const AboutSection = () => {
               </p>
             ))}
           </div>
+        </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="hero-enter hero-enter-delayed relative z-10 min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <HeroProfileCard />
+        </div>
+
+        <div className="hero-enter hero-enter-delayed relative z-10 min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <ul className="flex flex-wrap gap-2 lg:mt-6">
+            <li
+              className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-700 backdrop-blur-xl dark:text-emerald-200"
+              title={profile.availability}>
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+              />
+              <span aria-hidden="true">
+                Available for Internships &amp; Roles
+              </span>
+              <span className="sr-only">{profile.availability}</span>
+            </li>
+            <li className={badgeStyles}>
+              <GraduationCapIcon
+                className="size-3.5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              {profile.education.program}
+            </li>
+            <li className={badgeStyles}>
+              <MapPinIcon
+                className="size-3.5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              {profile.location}
+            </li>
+          </ul>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
             <a
               href="#skills-projects"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-10 rounded-full px-4",
+                "h-11 rounded-full px-5 shadow-[0_0_30px_-6px_var(--glow-strong)] hover:shadow-[0_0_42px_-8px_var(--glow-strong)] motion-safe:hover:-translate-y-0.5",
               )}>
               View my work
               <ArrowDownIcon className="size-4" />
@@ -72,7 +120,7 @@ const AboutSection = () => {
               href="#contact"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "h-10 rounded-full px-4",
+                secondaryButtonStyles,
               )}>
               Get in touch
               <ArrowUpRightIcon className="size-4" />
@@ -83,7 +131,7 @@ const AboutSection = () => {
                 download={`${profile.name.replace(/\s+/g, "-")}-Resume.pdf`}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-10 rounded-full border-primary/35 px-4 text-primary shadow-xs hover:border-primary/60 hover:bg-accent hover:text-accent-foreground dark:border-primary/35 dark:bg-input/30 dark:hover:border-primary/60 dark:hover:bg-accent dark:hover:text-accent-foreground",
+                  secondaryButtonStyles,
                 )}>
                 Download CV
                 <span className="sr-only"> (PDF)</span>
@@ -92,84 +140,11 @@ const AboutSection = () => {
             )}
           </div>
         </div>
-
-        <aside className="relative overflow-hidden rounded-3xl border bg-card p-6 shadow-sm">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-16 size-44 rounded-full bg-primary/15 blur-3xl"
-          />
-          <div className="relative flex items-center gap-4">
-            {profile.photoUrl ?
-              <Image
-                src={profile.photoUrl}
-                alt={`Portrait of ${profile.name}`}
-                width={96}
-                height={96}
-                preload
-                className="size-24 shrink-0 rounded-2xl object-cover ring-1 ring-border"
-              />
-            : <div
-                aria-hidden="true"
-                className="flex size-24 shrink-0 items-center justify-center rounded-2xl bg-primary font-heading text-2xl font-semibold tracking-wide text-primary-foreground shadow-sm">
-                {initials}
-              </div>
-            }
-            <div className="min-w-0">
-              <p className="font-heading text-lg font-semibold tracking-tight">
-                {profile.name}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {profile.role}
-              </p>
-            </div>
-          </div>
-
-          <Separator className="my-6" />
-
-          <dl className="relative space-y-4 text-sm">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                <MapPinIcon
-                  className="size-4"
-                  aria-hidden="true"
-                />
-              </span>
-              <div>
-                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Location
-                </dt>
-                <dd className="mt-0.5 font-medium text-foreground">
-                  {profile.location}
-                </dd>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                <MailIcon
-                  className="size-4"
-                  aria-hidden="true"
-                />
-              </span>
-              <div className="min-w-0">
-                <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Email
-                </dt>
-                <dd className="mt-0.5 font-medium break-all text-foreground">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="rounded-sm transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
-                    {profile.email}
-                  </a>
-                </dd>
-              </div>
-            </div>
-          </dl>
-        </aside>
       </div>
 
       <div className="mx-auto mt-16 max-w-5xl px-6 sm:mt-20">
         <div className="grid gap-6 lg:grid-cols-5">
-          <div className="rounded-2xl border bg-card p-6 shadow-sm lg:col-span-3">
+          <div className="glass-panel card-hover reveal-on-scroll rounded-2xl p-6 lg:col-span-3">
             <h2 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <BriefcaseIcon
                 className="size-4 text-primary"
@@ -198,7 +173,7 @@ const AboutSection = () => {
                     {job.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="rounded-full border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                        className="rounded-full border border-border/80 bg-card/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                         {tag}
                       </li>
                     ))}
@@ -209,7 +184,7 @@ const AboutSection = () => {
           </div>
 
           <div className="flex flex-col gap-6 lg:col-span-2">
-            <div className="rounded-2xl border bg-card p-6 shadow-sm">
+            <div className="glass-panel card-hover reveal-on-scroll rounded-2xl p-6">
               <h2 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 <GraduationCapIcon
                   className="size-4 text-primary"
@@ -224,16 +199,16 @@ const AboutSection = () => {
                 {profile.education.institution}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">
+                <span className="rounded-full border border-border/80 bg-secondary/80 px-2.5 py-1 text-xs font-medium text-secondary-foreground">
                   {profile.education.period}
                 </span>
-                <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
+                <span className="rounded-full border border-primary/25 bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
                   {profile.education.status}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border bg-card p-6 shadow-sm">
+            <div className="glass-panel card-hover reveal-on-scroll rounded-2xl p-6">
               <h2 className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 <SparklesIcon
                   className="size-4 text-primary"
@@ -248,7 +223,7 @@ const AboutSection = () => {
                     className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"
+                      className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_var(--glow-strong)]"
                     />
                     <span>{item}</span>
                   </li>

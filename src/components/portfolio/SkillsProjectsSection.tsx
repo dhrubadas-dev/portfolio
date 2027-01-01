@@ -25,7 +25,7 @@ const SkillsProjectsSection = () => {
             {skillGroups.map((group) => (
               <div
                 key={group.title}
-                className="rounded-2xl border bg-card p-5 shadow-sm">
+                className="glass-panel card-hover reveal-on-scroll rounded-2xl p-5">
                 <h4 className="text-sm font-semibold text-foreground">
                   {group.title}
                 </h4>
@@ -51,9 +51,9 @@ const SkillsProjectsSection = () => {
             {projects.map((project) => (
               <article
                 key={project.title}
-                className="group flex flex-col rounded-2xl border bg-card p-6 shadow-sm transition-all hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-0.5">
+                className="glass-panel card-hover reveal-on-scroll group flex flex-col rounded-2xl p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-accent text-accent-foreground shadow-[0_0_24px_-12px_var(--glow-strong)]">
                     <FolderGit2Icon
                       className="size-5"
                       aria-hidden="true"

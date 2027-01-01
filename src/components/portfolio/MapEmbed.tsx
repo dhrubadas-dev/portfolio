@@ -57,7 +57,7 @@ const MapEmbed = ({ src, title, location, mapsUrl }: MapEmbedProps) => {
           rel="noopener noreferrer"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-9 w-full justify-center rounded-full px-4 sm:w-auto",
+            "h-9 w-full justify-center rounded-full border-border/80 bg-card/60 px-4 backdrop-blur-xl hover:border-primary/40 hover:bg-accent hover:text-accent-foreground sm:w-auto dark:border-border/80 dark:bg-card/60 dark:hover:bg-accent",
           )}>
           Open in Google Maps
           <span className="sr-only"> (opens in new tab)</span>

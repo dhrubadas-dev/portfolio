@@ -68,7 +68,7 @@ const CopyEmailButton = ({ email }: CopyEmailButtonProps) => {
         title={copied ? "Copied!" : "Copy email address"}
         onClick={handleCopy}
         className={cn(
-          "h-auto w-12 shrink-0 rounded-2xl border bg-card text-muted-foreground shadow-xs transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground",
+          "glass-panel h-auto w-12 shrink-0 rounded-2xl border-border/80 bg-card/60 text-muted-foreground backdrop-blur-xl hover:border-primary/40 hover:bg-accent hover:text-accent-foreground dark:border-border/80 dark:bg-card/60 dark:hover:bg-accent",
           copied && "border-primary/50 text-primary",
         )}>
         {copied ?

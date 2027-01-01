@@ -82,8 +82,8 @@ const Header = () => {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
+    <header className="fixed inset-x-0 top-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-5xl sm:top-4">
+      <div className="glass-panel flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:h-16 sm:gap-4 sm:px-6">
         <a
           href="#about"
           onClick={() => setMenuOpen(false)}
@@ -149,8 +149,8 @@ const Header = () => {
           ref={menuRef}
           id="mobile-nav"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-full border-b bg-background shadow-sm md:hidden">
-          <div className="mx-auto flex max-w-5xl flex-col gap-1 px-6 py-3">
+          className="glass-panel absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-2xl p-2 shadow-2xl md:hidden">
+          <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.id}

@@ -7,7 +7,7 @@ const Home = () => {
     <main
       id="main-content"
       tabIndex={-1}
-      className="relative isolate flex-1 outline-none">
+      className="relative isolate z-10 flex-1 outline-none">
       <div
         aria-hidden="true"
         className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]"

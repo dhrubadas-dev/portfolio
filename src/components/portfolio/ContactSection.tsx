@@ -44,7 +44,7 @@ const ContactLink = ({
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "group flex min-w-0 items-center gap-3 rounded-2xl border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-0.5",
+        "glass-panel card-hover group flex min-w-0 items-center gap-3 rounded-2xl p-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
         className,
       )}>
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
@@ -134,7 +134,7 @@ const ContactSection = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 sm:w-auto sm:justify-start">
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border/80 bg-card/60 px-3.5 py-2 text-sm font-medium text-foreground backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-0.5 sm:w-auto sm:justify-start">
                       <Icon
                         className="size-4"
                         aria-hidden="true"
@@ -156,7 +156,7 @@ const ContactSection = () => {
               />
               {profile.location}
             </h3>
-            <div className="relative min-h-72 flex-1 overflow-hidden rounded-2xl border bg-muted shadow-sm sm:min-h-80">
+            <div className="glass-panel relative min-h-72 flex-1 overflow-hidden rounded-2xl bg-muted/60 sm:min-h-80">
               <MapEmbed
                 src={mapEmbedUrl}
                 title={`Map of ${profile.location}`}

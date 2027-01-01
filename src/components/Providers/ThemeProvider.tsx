@@ -14,6 +14,8 @@ const ThemeProvider = (props: ComponentProps<typeof NextThemesProvider>) => {
   return (
     <NextThemesProvider
       attribute="class"
+      defaultTheme="dark"
+      enableSystem={false}
       disableTransitionOnChange
       scriptProps={scriptProps}
       {...props}
