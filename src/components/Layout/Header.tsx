@@ -6,7 +6,7 @@ import { getInitials } from "@/lib/initials";
 import { cn } from "@/lib/utils";
 import { MenuIcon, XIcon } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggleButton from "./ThemeToggleButton";
 
 const navItems = [
@@ -22,6 +22,8 @@ const navItems = [
 const Header = () => {
   const [activeSection, setActiveSection] = useState("about");
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sections = navItems
@@ -54,12 +56,29 @@ const Header = () => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+
+      if (
+        target instanceof Node &&
+        !menuRef.current?.contains(target) &&
+        !menuButtonRef.current?.contains(target)
+      ) {
+        setMenuOpen(false);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
 
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -68,7 +87,7 @@ const Header = () => {
         <a
           href="#about"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex items-center gap-2 font-heading text-base font-semibold tracking-tight sm:text-lg">
+          className="inline-flex items-center gap-2 rounded-lg font-heading text-base font-semibold tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:text-lg">
           {profile.photoUrl ?
             <span className="relative flex size-8 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30">
               <Image
@@ -110,6 +129,7 @@ const Header = () => {
         <div className="flex items-center gap-1">
           <ThemeToggleButton />
           <Button
+            ref={menuButtonRef}
             variant="ghost"
             size="icon"
             className="md:hidden"
@@ -126,6 +146,7 @@ const Header = () => {
 
       {menuOpen && (
         <nav
+          ref={menuRef}
           id="mobile-nav"
           aria-label="Mobile"
           className="absolute inset-x-0 top-full border-b bg-background shadow-sm md:hidden">
@@ -139,7 +160,7 @@ const Header = () => {
                 }
                 onClick={() => setMenuOpen(false)}
                 className={cn(
-                  "rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
+                  "rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                   activeSection === item.id ?
                     "bg-accent text-accent-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",

@@ -5,8 +5,11 @@ import {
   LinkedInIcon,
   WhatsAppIcon,
 } from "@/components/portfolio/BrandIcons";
+import CopyEmailButton from "@/components/portfolio/CopyEmailButton";
+import MapEmbed from "@/components/portfolio/MapEmbed";
 import SectionHeading from "@/components/portfolio/SectionHeading";
 import { profile, type SocialPlatform } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
 import { ArrowUpRightIcon, MailIcon, MapPinIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
@@ -25,6 +28,7 @@ type ContactLinkProps = {
   label: string;
   value: string;
   external?: boolean;
+  className?: string;
 };
 
 const ContactLink = ({
@@ -33,12 +37,16 @@ const ContactLink = ({
   label,
   value,
   external = false,
+  className,
 }: ContactLinkProps) => {
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group flex items-center gap-3 rounded-2xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+      className={cn(
+        "group flex items-center gap-3 rounded-2xl border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-0.5",
+        className,
+      )}>
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
         <Icon
           className="size-5"
@@ -49,7 +57,7 @@ const ContactLink = ({
         <span className="block text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {label}
         </span>
-        <span className="block truncate text-sm font-medium text-foreground">
+        <span className="block text-sm font-medium break-words text-foreground">
           {value}
         </span>
         {external && <span className="sr-only"> (opens in new tab)</span>}
@@ -63,8 +71,14 @@ const ContactLink = ({
 };
 
 const ContactSection = () => {
-  const whatsappUrl = `https://wa.me/${profile.whatsapp.number}`;
-  const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(profile.mapLocation)}&z=15&output=embed`;
+  const firstName = profile.name.split(/\s+/)[0];
+  const whatsappMessage = encodeURIComponent(
+    `Hi ${firstName}, I found your portfolio and would like to get in touch.`,
+  );
+  const whatsappUrl = `https://wa.me/${profile.whatsapp.number}?text=${whatsappMessage}`;
+  const mapQuery = encodeURIComponent(profile.mapLocation);
+  const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&z=15&output=embed`;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
     <section
@@ -86,12 +100,16 @@ const ContactSection = () => {
                 Direct contact
               </h3>
               <div className="mt-3 grid gap-3">
-                <ContactLink
-                  href={`mailto:${profile.email}`}
-                  icon={MailIcon}
-                  label="Email"
-                  value={profile.email}
-                />
+                <div className="flex items-stretch gap-2">
+                  <ContactLink
+                    href={`mailto:${profile.email}`}
+                    icon={MailIcon}
+                    label="Email"
+                    value={profile.email}
+                    className="min-w-0 flex-1"
+                  />
+                  <CopyEmailButton email={profile.email} />
+                </div>
                 <ContactLink
                   href={whatsappUrl}
                   icon={WhatsAppIcon}
@@ -116,7 +134,7 @@ const ContactSection = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+                      className="inline-flex items-center gap-2 rounded-xl border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-0.5">
                       <Icon
                         className="size-4"
                         aria-hidden="true"
@@ -139,13 +157,11 @@ const ContactSection = () => {
               {profile.location}
             </h3>
             <div className="relative min-h-80 flex-1 overflow-hidden rounded-2xl border bg-muted shadow-sm">
-              <iframe
-                src={mapUrl}
+              <MapEmbed
+                src={mapEmbedUrl}
                 title={`Map of ${profile.location}`}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 size-full border-0 dark:brightness-90 dark:hue-rotate-180 dark:invert"
+                location={profile.location}
+                mapsUrl={mapsUrl}
               />
             </div>
           </div>

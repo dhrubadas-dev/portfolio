@@ -51,7 +51,7 @@ const SkillsProjectsSection = () => {
             {projects.map((project) => (
               <article
                 key={project.title}
-                className="group flex flex-col rounded-2xl border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                className="group flex flex-col rounded-2xl border bg-card p-6 shadow-sm transition-all hover:border-primary/40 hover:shadow-md motion-safe:hover:-translate-y-0.5">
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
                     <FolderGit2Icon

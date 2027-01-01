@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: `${profile.name} | ${profile.role}`,
     template: `%s | ${profile.name}`,
   },
-  description: profile.bio,
+  description: profile.bio[0],
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => {
@@ -27,6 +27,11 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
       )}>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-md focus:ring-3 focus:ring-ring/50 focus:outline-none">
+            Skip to main content
+          </a>
           <Header />
           {children}
           <footer className="border-t">

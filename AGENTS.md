@@ -89,5 +89,3 @@ Dates are stored and compared in UTC. Decided on 2026-01-15.
 ### Memory index
 
 Keep this section last in the file. Format: `- [name](content/memory/name.md): what it tells you`
-
-- [form-pattern](content/memory/form-pattern.md): how to build forms with Zod schemas, React Hook Form, and the shadcn Field components

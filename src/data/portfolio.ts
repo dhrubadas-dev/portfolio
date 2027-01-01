@@ -19,10 +19,29 @@ export type Project = {
   liveUrl?: string;
 };
 
+export type Experience = {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  tags: string[];
+};
+
+export type Education = {
+  program: string;
+  institution: string;
+  period: string;
+  status: string;
+};
+
 export type Profile = {
   name: string;
   role: string;
-  bio: string;
+  bio: string[];
+  availability: string;
+  focus: string[];
+  experience: Experience[];
+  education: Education;
   email: string;
   whatsapp: {
     number: string; // digits only, with country code
@@ -35,11 +54,36 @@ export type Profile = {
   socials: SocialLink[];
 };
 
-// TODO: Replace the placeholder values below with your real details.
 export const profile: Profile = {
   name: "Dhruba Das",
   role: "Full-Stack Developer",
-  bio: "Hi, I'm Dhruba Das. I build fast, user-friendly full-stack web applications with responsive designs using React, Node.js, and databases like PostgreSQL and SQLite. I am currently learning Full-Stack Web Development at Central Institute of Technology, and I spend most of my time solving real-world problems by building practical projects from scratch. From designing clean, mobile-friendly interfaces to setting up reliable backends and user authentication, I enjoy handling the whole process. Check out some of my work below, or feel free to message me if you want to build something together.",
+  bio: [
+    "I build fast, user-friendly full-stack web applications with responsive interfaces using React, Node.js, and databases like PostgreSQL and SQLite.",
+    "I am currently studying Full-Stack Web Development at Central Institute of Technology. Most of what I know comes from building practical projects from scratch, from clean, mobile-friendly interfaces to reliable backends and user authentication.",
+  ],
+  availability:
+    "Open to internships, freelance projects, and junior developer roles",
+  focus: [
+    "Full-stack web applications",
+    "Responsive, mobile-friendly interfaces",
+    "Backends, APIs, and user authentication",
+  ],
+  experience: [
+    {
+      role: "Full-Stack Web Developer (Internship)",
+      company: "YAVAYU INDIA PVT. LTD.",
+      period: "October 2026 – Present",
+      description:
+        "Designed and developed a full-stack e-commerce web application featuring user authentication (Better Auth), product catalog filtering, cart and multi-option checkout (UPI/Cards/COD), GST-compliant invoicing, order tracking, customer support hub, and an admin analytics dashboard using React, Node.js, TypeScript, and PostgreSQL.",
+      tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "Better Auth"],
+    },
+  ],
+  education: {
+    program: "Full-Stack Web Development",
+    institution: "Central Institute of Technology",
+    period: "2024 – 2027",
+    status: "Currently studying",
+  },
   email: "dhrubadas.dev@gmail.com",
   whatsapp: {
     number: "916297781575",
